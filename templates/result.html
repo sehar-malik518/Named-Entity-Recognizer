@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NER Results</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">Named Entity Recognition Results</h2>
+
+    {% if entities %}
+      <h5>Detected Entities ({{ entities|length }})</h5>
+      <table class="table table-striped mt-3">
+        <thead class="table-dark">
+          <tr>
+            <th>Entity</th>
+            <th>Label</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entity, label in entities %}
+          <tr>
+            <td>{{ entity }}</td>
+            <td>{{ label }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="alert alert-info">No entities detected in the text.</div>
+    {% endif %}
+
+    <div class="mt-4">
+      <h5>Original Text</h5>
+      <div class="border p-3 rounded" style="background-color: #f8f9fa;">
+        <pre>{{ text }}</pre>
+      </div>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="btn btn-secondary mt-4">Back</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
